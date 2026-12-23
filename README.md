@@ -1,3 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anime Intro Screen</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Fullscreen Intro Overlay */
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #3b0764, #0f172a);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+      transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.6s ease;
+    }
+
+    /* Cut/Wipe exit animation */
+    .intro-overlay.cut-out {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .character-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: slideIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .anime-girl {
+      max-height: 80vh;
+      width: auto;
+      display: block;
+      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.6));
+      animation: bobbing 2.2s ease-in-out infinite 0.8s;
+    }
+
+    /* Speech Bubble */
+    .speech-bubble {
+      position: absolute;
+      top: 12%;
+      right: -130px;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 1.5rem;
+      font-weight: 800;
+      padding: 14px 24px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: scale(0.5);
+      animation: popBubble 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards 0.7s;
+    }
+
+    .speech-bubble::after {
+      content: "";
+      position: absolute;
+      left: -12px;
+      bottom: 18px;
+      border-width: 10px 14px 10px 0;
+      border-style: solid;
+      border-color: transparent #ffffff transparent transparent;
+    }
+
+    /* Skip Button */
+    .skip-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 101;
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* Main Website Content */
+    .main-app {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 24px;
+    }
+
+    /* Keyframes */
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(120px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes popBubble {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes bobbing {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Intro Animation -->
+  <div class="intro-overlay" id="intro">
+    <button class="skip-btn" onclick="cutIntro()">Skip</button>
+    <div class="character-wrap">
+      <div class="speech-bubble">Hello!</div>
+      <!-- Replace src with your transparent PNG image -->
+      <img class="anime-girl" src="anime-girl.png" alt="Anime character saying hello" />
+    </div>
+  </div>
+
+  <!-- Main Interface -->
+  <main class="main-app">
+    <div>
+      <h1>Welcome to the Main Interface</h1>
+      <p>The intro animation finished and cut smoothly into your page.</p>
+    </div>
+  </main>
+
+  <script>
+    function cutIntro() {
+      const intro = document.getElementById("intro");
+      intro.classList.add("cut-out");
+      document.body.style.overflow = "auto";
+    }
+
+    // Auto-cut after 3 seconds
+    setTimeout(cutIntro, 3000);
+  </script>
+
+</body>
+</html>
+
 
 <html lang="en">
 <head>
