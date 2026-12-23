@@ -38,6 +38,12 @@
       pointer-events: none;
     }
 
+    <!-- Relative path (same folder or subfolder) -->
+<img src="assets/banner.webp" alt="Product banner" width="800" height="450" loading="lazy" />
+
+<!-- External URL -->
+<img src=https://www.google.com/imgres?q=cute%20anime%20girl%20photo&imgurl=https%3A%2F%2Fimg.magnific.com%2Fpremium-photo%2Fanime-girl-galaxy-background_776894-198525.jpg%3Fsemt%3Dais_hybrid%26w%3D740%26q%3D80&imgrefurl=https%3A%2F%2Fwww.magnific.com%2Ffree-photos-vectors%2Fcute-anime-girl-wallpaper&docid=uBWzAquTnGM95M&tbnid=yuYt19rHEcQtMM&vet=12ahUKEwiCwIfs4OiYAxVde2wGHbhXIawQnPAOegQIahAA..i&w=740&h=415&hcb=2&ved=2ahUKEwiCwIfs4OiYAxVde2wGHbhXIawQnPAOegQIahAA" />
+
     .character-wrap {
       position: relative;
       display: flex;
