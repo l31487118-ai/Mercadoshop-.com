@@ -38,7 +38,7 @@
       background: rgba(11, 15, 23, 0.75);
       border-bottom: 1px solid var(--border);
     }
-
+<img src="photo.jpg" alt="A mountain landscape at sunrise" width="600" />
     .nav {
       max-width: 1160px;
       margin: 0 auto;
