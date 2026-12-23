@@ -1,24 +1,511 @@
-This is free and unencumbered software released into the public domain.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>itMercadoshop-.com — Modern Storefront</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: rgba(20, 27, 41, 0.78);
+      --surface-solid: #121826;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f3f6fc;
+      --muted: #9aa6bc;
+      --accent: #38bdf8;
+      --accent-2: #a855f7;
+      --success: #22c55e;
+      --danger: #f43f5e;
+    }
 
-Anyone is free to copy, modify, publish, use, compile, sell, or
-distribute this software, either in source code form or as a compiled
-binary, for any purpose, commercial or non-commercial, and by any
-means.
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-In jurisdictions that recognize copyright laws, the author or authors
-of this software dedicate any and all copyright interest in the
-software to the public domain. We make this dedication for the benefit
-of the public at large and to the detriment of our heirs and
-successors. We intend this dedication to be an overt act of
-relinquishment in perpetuity of all present and future rights to this
-software under copyright law.
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.16), transparent 40%),
+        radial-gradient(circle at 88% 8%, rgba(168, 85, 247, 0.16), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
-OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-OTHER DEALINGS IN THE SOFTWARE.
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 15, 23, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
 
-For more information, please refer to <https://unlicense.org>
+    .nav {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 0.02em;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      display: flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.5rem 0.95rem;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .nav-actions { display: flex; gap: 0.6rem; align-items: center; }
+
+    .icon-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.52rem 0.9rem;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .cart-btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #061018;
+      border: none;
+      border-radius: 999px;
+      padding: 0.55rem 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .cart-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+
+    /* Hero */
+    .hero {
+      max-width: 1180px;
+      margin: 2rem auto 1.2rem;
+      padding: 2.2rem 2rem;
+      border-radius: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.78rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+    }
+
+    h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.1; }
+    .hero p { color: var(--muted); max-width: 62ch; }
+
+    /* Toolbar */
+    .toolbar {
+      max-width: 1180px;
+      margin: 1rem auto;
+      padding: 0 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+    .chip {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      transition: 0.15s ease;
+    }
+
+    .chip.active, .chip:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.15);
+    }
+
+    .sort-select {
+      background: var(--surface-solid);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.48rem 0.8rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    /* Product Grid */
+    .grid {
+      max-width: 1180px;
+      margin: 1rem auto 4rem;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.8rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .img-wrap {
+      position: relative;
+      height: 185px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0f1623;
+      border: 1px solid var(--border);
+    }
+
+    .img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .card:hover .img-wrap img { transform: scale(1.06); }
+
+    .wish-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(11, 15, 23, 0.7);
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .wish-btn.saved { color: var(--danger); border-color: var(--danger); }
+
+    .meta { display: flex; justify-content: space-between; align-items: center; }
+    .cat { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .price { font-weight: 700; color: #7dd3fc; font-size: 1.02rem; }
+    .card h3 { font-size: 1.05rem; }
+    .card p { font-size: 0.86rem; color: var(--muted); line-height: 1.4; }
+
+    .variants { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .v-btn {
+      font-size: 0.76rem;
+      padding: 0.28rem 0.6rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .v-btn.active { border-color: var(--accent); color: var(--text); background: rgba(56, 189, 248, 0.16); }
+
+    .add-btn {
+      width: 100%;
+      padding: 0.68rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .add-btn:hover { background: rgba(56, 189, 248, 0.28); }
+
+    /* Drawer */
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: min(420px, 100vw);
+      height: 100vh;
+      background: var(--surface-solid);
+      border-left: 1px solid var(--border);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      z-index: 40;
+      transition: right 0.25s ease;
+      overflow-y: auto;
+    }
+
+    .drawer.open { right: 0; }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; }
+    .close-btn { background: none; border: none; color: var(--text); font-size: 1.5rem; cursor: pointer; }
+    .cart-items { display: flex; flex-direction: column; gap: 0.65rem; max-height: 240px; overflow-y: auto; }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.65rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+    }
+
+    .qty-controls { display: flex; align-items: center; gap: 0.35rem; margin-top: 0.25rem; }
+    .qty-btn {
+      width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06); color: var(--text); cursor: pointer;
+    }
+
+    .order-form {
+      display: grid;
+      gap: 0.55rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .order-form input, .order-form textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.58rem 0.75rem;
+      color: var(--text);
+      font-size: 0.86rem;
+      outline: none;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      padding: 0.78rem;
+      border: none;
+      border-radius: 12px;
+      background: var(--success);
+      color: #052010;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .copy-btn {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #1e293b;
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 0.65rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      opacity: 0;
+      transition: 0.25s ease;
+      z-index: 60;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="#">itMercadoshop-.com</a>
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="Search gear, drops, bundles..." />
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="wishFilterBtn">♡ Saved (<span id="wishCount">0</span>)</button>
+        <button class="cart-btn" id="openCart">Cart (<span id="cartCount">0</span>)</button>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <span class="badge">DROP 05 • LIVE STOREFRONT</span>
+    <h1>Shop faster at <span style="color:#7dd3fc">itMercadoshop-.com</span></h1>
+    <p>High-res product previews, color variants, saved wishlist, and instant Gmail order checkout—all in one lightweight file.</p>
+  </section>
+
+  <div class="toolbar">
+    <div class="filters" id="filters">
+      <button class="chip active" data-cat="all">All</button>
+      <button class="chip" data-cat="tech">Tech</button>
+      <button class="chip" data-cat="audio">Audio</button>
+      <button class="chip" data-cat="desk">Desk</button>
+    </div>
+    <select class="sort-select" id="sortSelect" aria-label="Sort products">
+      <option value="featured">Sort: Featured</option>
+      <option value="low">Price: Low to High</option>
+      <option value="high">Price: High to Low</option>
+    </select>
+  </div>
+
+  <main class="grid" id="productGrid"></main>
+
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <h3>Your Cart & Order</h3>
+      <button class="close-btn" id="closeCart" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+    <p style="font-weight:700; font-size:1.05rem;">Total: \$<span id="cartTotal">0.00</span></p>
+
+    <form class="order-form" id="orderForm">
+      <strong style="font-size:0.9rem; color:#7dd3fc;">Send Order to Seller Gmail</strong>
+      <input type="text" id="custName" placeholder="Your Full Name" required />
+      <input type="email" id="custEmail" placeholder="Your Email" required />
+      <input type="tel" id="custPhone" placeholder="Phone Number" required />
+      <textarea id="custAddress" rows="2" placeholder="Delivery Address" required></textarea>
+      <button type="submit" class="checkout-btn">Place Order via Gmail</button>
+      <button type="button" class="copy-btn" id="copyOrderBtn">Copy Order Summary</button>
+    </form>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // >>> CHANGE THIS TO YOUR REAL GMAIL ADDRESS <<<
+    const SELLER_GMAIL = "YOUR_GMAIL_HERE@gmail.com";
+
+    const products = [
+      {
+        id: 1,
+        name: "Pulse Wireless Buds",
+        cat: "audio",
+        price: 59,
+        img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=80",
+        variants: ["Obsidian", "Pearl", "Sky"],
+        desc: "Low-latency wireless earbuds with deep bass and ANC."
+      },
+      {
+        id: 2,
+        name: "Aero Mechanical Keyboard",
+        cat: "desk",
+        price: 74,
+        img: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=80",
+        variants: ["Stealth", "White Ice"],
+        desc: "Compact hot-swap mechanical keyboard with RGB backlight."
+      },
+      {
+        id: 3,
+        name: "Volt GaN 65W Charger",
+        cat: "tech",
+        price: 39,
+        img: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=600&q=80",
+        variants: ["Matte Black", "Silver"],
+        desc: "Pocket-sized fast charger for laptops, tablets, and phones."
+      },
+      {
+        id: 4,
+        name: "Halo Minimal Desk Lamp",
+        cat: "desk",
+        price: 49,
+        img: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=80",
+        variants: ["Warm Gold", "Graphite"],
+        desc: "Stepless dimming LED lamp designed for glare-free work."
+      },
+      {
+        id: 5,
+        name: "Studio Headphones Pro",
+        cat: "audio",
+        price: 89,
+        img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80",
+        variants: ["Charcoal", "Sand"],
+        desc: "Over-ear studio sound with memory foam cushions."
+      },
+      {
+        id: 6,
+        name: "NVMe Pocket SSD Dock",
+        cat: "tech",
+        price: 72,
+        img: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=600&q=80",
+        variants: ["Space Gray", "Blue"],
+        desc: "10Gbps USB-C enclosure with aluminum cooling fins."
+      }
+    ];
+
+    let activeCat = "all";
+    let showSavedOnly = false;
+    let query = "";
+    let sortMode = "featured";
+
+    const selectedVariant = Object.fromEntries(products.map(p => [p.id, p.variants[0]]));
+    const saved = new Set(JSON.parse(localStorage.getItem("itm_saved") || "[]"));
+    const cart = new Map(JSON.parse(localStorage.getItem("itm_cart") || "[]"));
+
+    const grid = document.getElementById("productGrid");
+    const drawer = document.getElementById("drawer");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    function persist() {
+      localStorage.setItem("itm_saved", JSON.stringify
